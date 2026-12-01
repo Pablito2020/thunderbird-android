@@ -23,6 +23,7 @@ jobs:
     outputs:
       upstream_tag: ${{ steps.upstream.outputs.upstream_tag }}
       release_tag: ${{ steps.upstream.outputs.release_tag }}
+      publish: ${{ steps.upstream.outputs.publish }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -196,6 +197,8 @@ jobs:
   publish_fdroid:
     name: Publish signed APK to personal F-Droid repository
     needs: update
+    # Manual runs can recover an interrupted F-Droid or Pages deployment.
+    if: needs.update.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
