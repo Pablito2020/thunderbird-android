@@ -17,7 +17,7 @@ android {
         applicationId = "com.fsck.k9"
         testApplicationId = "com.fsck.k9.tests"
 
-        versionCode = 39047
+        versionCode = 39048
         versionName = "26.0"
 
         buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"K-9 Mail\"")
@@ -158,7 +158,7 @@ dependencies {
     implementation(projects.feature.autodiscovery.api)
     implementation(projects.feature.account.settings.impl)
 
-    "fossImplementation"(projects.feature.funding.noop)
+    "fossImplementation"(projects.feature.funding.link)
     "fullImplementation"(projects.feature.funding.googleplay)
     implementation(projects.feature.migration.launcher.noop)
     implementation(projects.feature.onboarding.migration.noop)
@@ -185,6 +185,7 @@ dependencies {
     testImplementation(projects.feature.changelog.internal)
 
     testImplementation(libs.appauth)
+    testImplementation(libs.robolectric)
 
     baselineProfile(projects.appK9mail.benchmarks)
 }
